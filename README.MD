@@ -6,7 +6,16 @@ READ ME:
 
 This repository contains data and code for the calculation of urban and rural Food-eHANPP between 1990 and 2020 for 191 countries. The methods and results are presented in the manuscript “Income level and urbanization shape food-related pressures on ecosystems” (currently under review). The underlying product-level eHANPP dataset is described in a ‘Data in Brief’ (https://doi.org/10.1016/j.dib.2023.109725). Updates to the dataset are described in the above-mentioned manuscript and the code and the resulting dataset available on Zenodo (https://zenodo.org/records/17467782). The provided code in this repository explicitly refers to the differentiation between urban and rural food supply and Food-eHANPP, which is the main research presented in the manuscript. The programming language is Python (3.12.9). Required packages are dask, pandas, numpy and matplotlib.
 
-For the reproduction of results, the Global Dietary Database (GDD; Zip-File) must be downloaded (requires a login on https://globaldietarydatabase.org/); the country-level estimates extracted and the relevant data selected by running the three “GDD_data_collection” python skripts. The uploaded code uses randomly generated data of urban and rural dietary intake that replaces the actual GGD urban and rural dietary intake data.
+For the reproduction of results, the Global Dietary Database (GDD; Zip-File) must be downloaded (requires a login on https://globaldietarydatabase.org/); the country-level estimates extracted and the relevant data selected by running the three "GDD_data_collection" python scripts. The uploaded code uses randomly generated data of urban and rural dietary intake that replaces the actual GGD urban and rural dietary intake data.
+
+**GDD Data Collection Scripts:**
+If you need to regenerate the GDD data, run the three collection scripts:
+```
+python GDD_data_collection_median.py
+python GDD_data_collection_lowerci_95.py
+python GDD_data_collection_upperci_95.py
+```
+By default, these scripts look for GDD CSV files in a `GDD_data/` subdirectory. To customize the path, edit `GDD_DATA_DIR` in `config.py`.
 
 ## Instructions:
 
@@ -32,7 +41,7 @@ b) Food supply data: food_supply.csv: extracted data from the ‘Metabalances’
 
 Run the main calculation script, e.g. via
 
-    python Main_calculation_and_figures.py
+    python MAIN_CALCULATION_AND_FIGURES.PY
 
 This is the main calculation code. Inputs are:
 
@@ -44,8 +53,20 @@ This is the main calculation code. Inputs are:
 
 •	Five sheets stored in look_up.xlsx containing country groups, food groups, urban and total population, dry matter content and calorie content; no action required
 
-While the product-level eHANPP dataset (Zenodo) and food supply (Github) have to be downloaded, the remaining inputs are linked to Github and do not require any changes in the code. Make sure the working directory is aligned with the folder where the data downloads are located.
+While the product-level eHANPP dataset (Zenodo) and food supply (Github) have to be downloaded, the remaining inputs are linked to Github and do not require any changes in the code. The script automatically detects its location and configures paths relative to the project root.
 
-Figures will be saved in the same path working directory (folder) as where the data downloads are located. Please keep in mind that when using randomly generated urban/rural differences, result figures will deviate from the article figures.
+**Path Configuration:**
+All file paths are centralized in `config.py`. By default:
+- Input files are expected in the project root directory
+- Figures are saved to the `output/` subdirectory (auto-created)
+- Lookup data is fetched from GitHub if not available locally
 
-The expected time run time is: c. 5-10 minutes
+To customize paths, edit the constants in `config.py`:
+```python
+EHANPP_DATA_FILE = Path('/custom/path/to/data.csv')
+OUTPUT_DIR = Path('/custom/output/directory')
+```
+
+**Note:** When using randomly generated urban/rural differences, result figures will deviate from the article figures.
+
+The expected run time is: c. 5-10 minutes

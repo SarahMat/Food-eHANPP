@@ -16,12 +16,15 @@ Description: Code extracts the required GDD data from csv-Files
 
 import pandas as pd
 
-path = r'' # place of extracted GDD files
+# Import centralized configuration
+from config import get_gdd_file, get_output_path
+
+
 
 #--------------Fruits and Fruit juice (v01 und v01_v16)------------------------
 
 #load data frame
-data_v01 = pd.read_csv(path + '/v01_cnty.csv')
+data_v01 = pd.read_csv(get_gdd_file('v01_cnty.csv'))
 df_v01 = pd.DataFrame(data_v01, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v01 = df_v01.loc[df_v01['age'] == 999]
@@ -37,7 +40,7 @@ df_v01.columns = ['Country','Year','rural', 'urban']
 
 
 #load data frame
-data_v16 = pd.read_csv(path + '/v16_cnty.csv')
+data_v16 = pd.read_csv(get_gdd_file('v16_cnty.csv'))
 df_v16 = pd.DataFrame(data_v16, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v16 = df_v16.loc[df_v16['age'] == 999]
@@ -64,7 +67,7 @@ df_v01_v16 = df_v01_v16[['Country','Year','GDD_item_code','GDD_urban','GDD_rural
 
 #--------------------Non-starchy vegetables (v02)------------------------------
 #load data frame
-data_v02 = pd.read_csv(path + '/v02_cnty.csv')
+data_v02 = pd.read_csv(get_gdd_file('v02_cnty.csv'))
 df_v02 = pd.DataFrame(data_v02, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v02 = df_v02.loc[df_v02['age'] == 999]
@@ -85,7 +88,7 @@ df_v02 = df_v02[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #------------------------Potatoes (v03)----------------------------------------
 #load data frame
-data_v03 = pd.read_csv(path + '/v03_cnty.csv')
+data_v03 = pd.read_csv(get_gdd_file('v03_cnty.csv'))
 df_v03 = pd.DataFrame(data_v03, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v03 = df_v03.loc[df_v03['age'] == 999]
@@ -106,7 +109,7 @@ df_v03 = df_v03[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------other starchy vegetables (v04)----------------------------
 #load data frame
-data_v04 = pd.read_csv(path + '/v04_cnty.csv')
+data_v04 = pd.read_csv(get_gdd_file('v04_cnty.csv'))
 df_v04 = pd.DataFrame(data_v04, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v04 = df_v04.loc[df_v04['age'] == 999]
@@ -127,7 +130,7 @@ df_v04 = df_v04[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Beans and legumes (v05)-----------------------------------
 #load data frame
-data_v05 = pd.read_csv(path + '/v05_cnty.csv')
+data_v05 = pd.read_csv(get_gdd_file('v05_cnty.csv'))
 df_v05 = pd.DataFrame(data_v05, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v05 = df_v05.loc[df_v05['age'] == 999]
@@ -149,7 +152,7 @@ df_v05 = df_v05[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Nuts and seeds (v06)--------------------------------------
 #load data frame
-data_v06 = pd.read_csv(path + '/v06_cnty.csv')
+data_v06 = pd.read_csv(get_gdd_file('v06_cnty.csv'))
 df_v06 = pd.DataFrame(data_v06, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v06 = df_v06.loc[df_v06['age'] == 999]
@@ -171,7 +174,7 @@ df_v06 = df_v06[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Refined and whole grains (v07_v08)------------------------
 #load data frame
-data_v07 = pd.read_csv(path + '/v07_cnty.csv')
+data_v07 = pd.read_csv(get_gdd_file('v07_cnty.csv'))
 df_v07 = pd.DataFrame(data_v07, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v07 = df_v07.loc[df_v07['age'] == 999]
@@ -187,7 +190,7 @@ df_v07.columns = ['Country','Year','rural', 'urban']
 
 
 #load data frame
-data_v08 = pd.read_csv(path + '/v08_cnty.csv')
+data_v08 = pd.read_csv(get_gdd_file('v08_cnty.csv'))
 df_v08 = pd.DataFrame(data_v08, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v08 = df_v08.loc[df_v08['age'] == 999]
@@ -215,7 +218,7 @@ df_v07_v08 = df_v07_v08[['Country','Year','GDD_item_code','GDD_urban','GDD_rural
 
 #--------------------Meats (unprocessed and processed) v09_v10)----------------
 #load data frame
-data_v09 = pd.read_csv(path + '/v09_cnty.csv')
+data_v09 = pd.read_csv(get_gdd_file('v09_cnty.csv'))
 df_v09 = pd.DataFrame(data_v09, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v09 = df_v09.loc[df_v09['age'] == 999]
@@ -229,7 +232,7 @@ df_v09.reset_index(inplace=True)
 #rename columns
 df_v09.columns = ['Country','Year','rural', 'urban']
 
-data_v10 = pd.read_csv(path + '/v10_cnty.csv')
+data_v10 = pd.read_csv(get_gdd_file('v10_cnty.csv'))
 df_v10 = pd.DataFrame(data_v10, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v10 = df_v10.loc[df_v10['age'] == 999]
@@ -257,7 +260,7 @@ df_v09_v10 = df_v09_v10[['Country','Year','GDD_item_code','GDD_urban','GDD_rural
 
 
 #--------------------Eggs (v12)------------------------------------------------
-data_v12 = pd.read_csv(path + '/v12_cnty.csv')
+data_v12 = pd.read_csv(get_gdd_file('v12_cnty.csv'))
 df_v12 = pd.DataFrame(data_v12, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v12 = df_v12.loc[df_v12['age'] == 999]
@@ -277,7 +280,7 @@ df_v12 = df_v12.rename(columns={'rural': 'GDD_rural','urban': 'GDD_urban'})
 df_v12 = df_v12[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Coffee...................---------------------------------
-data_v17 = pd.read_csv(path + '/v17_cnty.csv')
+data_v17 = pd.read_csv(get_gdd_file('v17_cnty.csv'))
 df_v17 = pd.DataFrame(data_v17, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v17 = df_v17.loc[df_v17['age'] == 999]
@@ -297,7 +300,7 @@ df_v17 = df_v17.rename(columns={'rural': 'GDD_rural','urban': 'GDD_urban'})
 df_v17 = df_v17[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Tea---...................---------------------------------
-data_v18 = pd.read_csv(path + '/v18_cnty.csv')
+data_v18 = pd.read_csv(get_gdd_file('v18_cnty.csv'))
 df_v18 = pd.DataFrame(data_v18, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v18 = df_v18.loc[df_v18['age'] == 999]
@@ -317,7 +320,7 @@ df_v18 = df_v18.rename(columns={'rural': 'GDD_rural','urban': 'GDD_urban'})
 df_v18 = df_v18[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Saturated fat---------------------------------------------
-data_v27 = pd.read_csv(path + '/v27_cnty.csv')
+data_v27 = pd.read_csv(get_gdd_file('v27_cnty.csv'))
 df_v27 = pd.DataFrame(data_v27, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v27 = df_v27.loc[df_v27['age'] == 999]
@@ -337,7 +340,7 @@ df_v27 = df_v27.rename(columns={'rural': 'GDD_rural','urban': 'GDD_urban'})
 df_v27 = df_v27[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Monounsaturated fatty acids-------------------------------
-data_v28 = pd.read_csv(path + '/v28_cnty.csv')
+data_v28 = pd.read_csv(get_gdd_file('v28_cnty.csv'))
 df_v28 = pd.DataFrame(data_v28, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v28 = df_v28.loc[df_v28['age'] == 999]
@@ -357,7 +360,7 @@ df_v28 = df_v28.rename(columns={'rural': 'GDD_rural','urban': 'GDD_urban'})
 df_v28 = df_v28[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #------------------------------Total omega-6 fat-------------------------------
-data_v29 = pd.read_csv(path + '/v29_cnty.csv')
+data_v29 = pd.read_csv(get_gdd_file('v29_cnty.csv'))
 df_v29 = pd.DataFrame(data_v29, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v29 = df_v29.loc[df_v29['age'] == 999]
@@ -379,7 +382,7 @@ df_v29 = df_v29[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 
 #--------------------Plant omega 3 fat-----------------------------------------
-data_v31 = pd.read_csv(path + '/v31_cnty.csv')
+data_v31 = pd.read_csv(get_gdd_file('v31_cnty.csv'))
 df_v31 = pd.DataFrame(data_v31, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v31 = df_v31.loc[df_v31['age'] == 999]
@@ -400,7 +403,7 @@ df_v31 = df_v31[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 
 #--------------------added suggar (v35)----------------------------------------
-data_v35 = pd.read_csv(path + '/v35_cnty.csv')
+data_v35 = pd.read_csv(get_gdd_file('v35_cnty.csv'))
 df_v35 = pd.DataFrame(data_v35, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v35 = df_v35.loc[df_v35['age'] == 999]
@@ -422,7 +425,7 @@ df_v35 = df_v35[['Country','Year','GDD_item_code','GDD_urban','GDD_rural']]
 
 #--------------------Milk and products (v13, v14, v57)-------------------------
 
-data_v13 = pd.read_csv(path + '/v13_cnty.csv')
+data_v13 = pd.read_csv(get_gdd_file('v13_cnty.csv'))
 df_v13 = pd.DataFrame(data_v13, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v13 = df_v13.loc[df_v13['age'] == 999]
@@ -436,7 +439,7 @@ df_v13.reset_index(inplace=True)
 #rename columns
 df_v13.columns = ['Country','Year','rural', 'urban']
 
-data_v14 = pd.read_csv(path + '/v14_cnty.csv')
+data_v14 = pd.read_csv(get_gdd_file('v14_cnty.csv'))
 df_v14 = pd.DataFrame(data_v14, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v14 = df_v14.loc[df_v14['age'] == 999]
@@ -450,7 +453,7 @@ df_v14.reset_index(inplace=True)
 #rename columns
 df_v14.columns = ['Country','Year','rural', 'urban']
 
-data_v57 = pd.read_csv(path + '/v57_cnty.csv')
+data_v57 = pd.read_csv(get_gdd_file('v57_cnty.csv'))
 df_v57 = pd.DataFrame(data_v57, columns= ['iso3','age','female','urban','edu','year','upperci_95'])
 #delete unwanted rows (age, female, edu)
 df_v57 = df_v57.loc[df_v57['age'] == 999]
@@ -512,7 +515,7 @@ df_result.sort_values(by=['Country', 'GDD_item_code', 'Year'], inplace=True)
 
 ###############################################################################
 
-df_result.to_csv('GDD_data_collection_upperci_95.csv')
+df_result.to_csv(get_output_path('GDD_data_collection_upperci_95.csv'))
 
 
 
